@@ -1,0 +1,18 @@
+/* GENERADO por design-lab/apply-selection.mjs. Importar tras @import "tailwindcss"; */
+@theme {
+  --color-surface-light: #F7F9FC;
+  --color-surface-dark: #0D254C;
+  --color-accent: #F27A1A;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius-card: 20px;
+}
+:root {
+  --light: #F7F9FC;
+  --dark: #0D254C;
+  --accent: #F27A1A;
+  --radius-card: 20px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-scale: 0.55;
+}
+body { background: var(--light); color: var(--dark); font-family: var(--font-body); }

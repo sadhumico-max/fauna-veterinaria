@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--light);
+    color: var(--dark);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  /* Focus ring visible y consistente en toda la página */
+  :focus-visible {
+    outline: 2px solid var(--dark);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Revelado sutil de líneas del hero (solo sin reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .fauna-reveal-line {
+    opacity: 0.01;
+    transform: translateY(12px);
+    animation: fauna-line-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@keyframes fauna-line-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulso muy sutil del indicador "Urgencias 24H" (solo cuando no hay reduced-motion) */
+.status-pulse {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    background-color: currentColor;
+    opacity: 0.35;
+    animation: fauna-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes fauna-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  75%, 100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
